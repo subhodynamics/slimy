@@ -1,7 +1,8 @@
 package com.slimycode.controller;
 
-import com.slimycode.VOs.UrlRequest;
-import com.slimycode.VOs.UrlResponse;
+import com.slimycode.repositories.UrlDataBaseRepository;
+import com.slimycode.vo.UrlRequest;
+import com.slimycode.vo.UrlResponse;
 import com.slimycode.services.ExpanderService;
 import com.slimycode.services.ShortnerService;
 import org.springframework.http.ResponseEntity;
@@ -18,10 +19,11 @@ public class UrlController {
     public ResponseEntity<UrlResponse> saveUrl(@RequestBody UrlRequest request) throws Exception {
         try {
             UrlResponse response = new UrlResponse();
-            ShortnerService shortnerService = new ShortnerService();
+            UrlDataBaseRepository urlDataBaseRepository = null;
+            ShortnerService shortnerService = new ShortnerService(urlDataBaseRepository);
 
             response.setLongUrl(request.getLongUrl());
-            response.setShortUrl(BASE_URL + shortnerService.generateHash(request.getLongUrl()));
+            response.setShortUrl(BASE_URL + shortnerService.shortSaver(request.getLongUrl()));
 
             return ResponseEntity.ok(response);
         } catch (Exception e) {
@@ -33,8 +35,10 @@ public class UrlController {
     public ResponseEntity<UrlResponse> getUrl(@PathVariable String id) throws Exception {
         try {
             UrlResponse response = new UrlResponse();
-            ExpanderService expanderService = new ExpanderService();
-
+            UrlDataBaseRepository urlDataBaseRepository = null;
+            ExpanderService expanderService = new ExpanderService(urlDataBaseRepository);
+            response.setLongUrl(expanderService.expandUrl(id));
+            return ResponseEntity.ok(response);
         } catch (Exception e) {
             throw new Exception("Error retrieving URL: " + e.getMessage());
         }

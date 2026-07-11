@@ -1,4 +1,4 @@
-package com.slimycode.VOs;
+package com.slimycode.vo;
 
 import lombok.Data;
 
