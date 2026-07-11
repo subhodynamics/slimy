@@ -1,0 +1,59 @@
+# Gradle
+.gradle/
+build/
+out/
+*.gradle.bak
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Spring Boot
+*.log
+application-*.properties
+application-*.yml
+
+# Java
+*.class
+*.jar
+*.war
+*.nar
+*.zip
+*.tar.gz
+*.rar
+*.exe
+target/
+
+# Local environment
+.env
+.env.local
+local.properties
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Maven (if you use both)
+pom.xml.tag
+pom.xml.release.backup
+pom.xml.versionsBackup
+
+# JetBrains
+*.orig
+
+# Runtime data
+*.pid
+*.seed
+*.pid.lock
+
+# Node (if you add frontend later)
+node_modules/
+npm-debug.log
+yarn-error.log
