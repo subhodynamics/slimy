@@ -1,13 +1,11 @@
 package com.slimycode.utility;
 
+import lombok.experimental.UtilityClass;
+
 import static com.slimycode.constants.SpringConstants.ALLOWED_CHARS;
 
+@UtilityClass
 public class HashLogic {
-
-    HashLogic hashLogic;
-    private HashLogic(HashLogic hashLogic) {
-        this.hashLogic = hashLogic;
-    }
 
     public static String generateHash(String longUrl) {
         int hash = longUrl.hashCode();
