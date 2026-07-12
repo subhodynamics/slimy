@@ -14,6 +14,8 @@ public class ExpanderService {
     public String expandUrl(String shortCode) {
         UrlMappingEntity urlMappingEntity = urlDataBaseRepository.findByShortCode(shortCode)
                 .orElseThrow(() -> new RuntimeException("Short code not found"));
+        urlMappingEntity.setClickCount(urlMappingEntity.getClickCount() + 1);
+        urlDataBaseRepository.save(urlMappingEntity);
         return urlMappingEntity.getLongUrl();
     }
 }

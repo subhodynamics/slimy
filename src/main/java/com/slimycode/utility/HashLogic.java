@@ -1,18 +1,30 @@
 package com.slimycode.utility;
 
-import lombok.experimental.UtilityClass;
+import com.slimycode.repositories.UrlDataBaseRepository;
+import org.springframework.stereotype.Component;
 
 import static com.slimycode.constants.SpringConstants.ALLOWED_CHARS;
 
-@UtilityClass
+@Component
 public class HashLogic {
 
-    public static String generateHash(String longUrl) {
-        int hash = longUrl.hashCode();
-        return toBase62(Math.abs(hash));
+    private final UrlDataBaseRepository urlDataBaseRepository;
+
+    public HashLogic(UrlDataBaseRepository urlDataBaseRepository) {
+        this.urlDataBaseRepository = urlDataBaseRepository;
     }
 
-    private static String toBase62(int num) {
+    public String generateHash(String longUrl) {
+        int hash = longUrl.hashCode();
+        String shortCode = toBase62(Math.abs(hash));
+        if (codeCollision(shortCode)){
+            return generateHash(longUrl + System.currentTimeMillis());
+        } else {
+            return shortCode;
+        }
+    }
+
+    private String toBase62(int num) {  // Remove 'static'
         String allowedChars = ALLOWED_CHARS;
         StringBuilder sb = new StringBuilder();
         while (num > 0) {
@@ -20,5 +32,9 @@ public class HashLogic {
             num /= 62;
         }
         return sb.reverse().toString();
+    }
+
+    private boolean codeCollision(String shortCode) {  // Remove 'static'
+        return urlDataBaseRepository.findByShortCode(shortCode).isPresent();
     }
 }

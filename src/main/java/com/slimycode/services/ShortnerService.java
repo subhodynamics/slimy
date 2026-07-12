@@ -15,7 +15,7 @@ public class ShortnerService{
     }
 
     public String shortSaver(String longUrl) {
-        String hash =  HashLogic.generateHash(longUrl);
+        String hash = new HashLogic(urlDataBaseRepository).generateHash(longUrl);
         UrlMappingEntity urlMappingEntity = new UrlMappingEntity();
         urlMappingEntity.setLongUrl(longUrl);
         urlMappingEntity.setShortCode(hash);
